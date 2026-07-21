@@ -1,0 +1,255 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Primary */
+    --first-grad: hsl(6, 100%, 80%);
+    --last-grad: hsl(335, 100%, 65%);
+
+    /* Neutral */
+    --Grayish-Blue: hsl(229, 7%, 55%);
+    --Blue-200: hsl(243, 100%, 93%);
+    --Blue-850: hsl(228, 56%, 26%);
+    --Blue-950: hsl(229, 57%, 11%);
+}
+
+body {
+    Font-size: 14px;
+    min-height: 100vh;
+    font-family: "Raleway", sans-serif;
+    background-color: var(--Blue-950);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px 0;
+}
+
+body>img {
+    position: absolute;
+    bottom: 0;
+    height: 50%;
+    z-index: -1;
+    width: 100%;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    max-width: 920px;
+    width: 100%;
+    text-align: left;
+    margin: auto 0;
+}
+
+.card {
+    background-color: var(--Blue-850);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-left {
+    max-width: 350px;
+    padding: 20px 80px 20px 20px;
+    border-radius: 5px 50px 5px 5px;
+    gap: 25px;
+}
+
+.card-left .logo {
+    display: flex;
+}
+
+.card-left .logo img {
+    width: 90px;
+}
+
+.icons-container {
+    display: flex;
+    gap: 10px;
+}
+
+
+
+.icons-container button {
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: var(--Blue-950);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.icons-container button img {
+    width: 15px;
+}
+
+.card-right {
+    padding: 40px;
+    border-radius: 10px;
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    flex-direction: column;
+    height: 100px;
+    margin-top: 30px;
+    position: relative;
+}
+
+.card-right>p {
+    font-weight: 300;
+    margin-bottom: 10px;
+
+    strong {
+        font-weight: bold;
+    }
+}
+
+.progress-bar-container {
+    width: 100%;
+    background-color: var(--Blue-950);
+    padding: 3px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+
+.progress-bar-container .progress-bar {
+    height: 10px;
+    border-radius: 10px;
+    background: linear-gradient(to right, hsl(6, 100%, 80%), hsl(335, 100%, 65%));
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.progress-bar-container .progress-bar .progress-dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    background-color: white;
+    margin-right: 1px;
+}
+
+.storage-limits {
+    display: flex;
+    justify-content: space-between;
+
+    span {
+        font-weight: bold;
+    }
+}
+
+.bubble {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    background-color: white;
+    padding: 10px;
+    border-radius: 10px;
+    right: 30px;
+    top: -30px;
+}
+
+.bubble::after {
+    content: '';
+    position: absolute;
+    border: 10px solid;
+    border-color: transparent white transparent transparent;
+    right: 0;
+    bottom: -10px;
+}
+
+.bubble .highlight-number {
+    color: black;
+    font-weight: 700;
+    font-size: 30px;
+}
+
+.bubble .label-text {
+    color: var(--Grayish-Blue);
+    font-size: 10px;
+}
+
+@media (max-width: 56rem) {
+    body {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 43.75em) {
+    body {
+        background-image: url(images/bg-mobile.png);
+        background-size: cover;
+    }
+
+    body>img {
+        display: none;
+    }
+
+    .container {
+        flex-direction: column;
+        width: 90%;
+        max-width: 375px;
+        gap: 10px;
+    }
+
+    .card-left {
+        width: 100%;
+        max-width: 375px;
+        padding: 40px;
+        border-radius: 10px 100px 10px 10px;
+        gap: 30px;
+    }
+
+    .card-left .logo img {
+        height: 40px;
+        width: fit-content;
+    }
+
+    .icons-container {
+        display: flex;
+        gap: 16px;
+        align-items: center
+    }
+
+    .icons-container button {
+        height: 48px;
+        width: 48px;
+        border-radius: 10px;
+    }
+
+    .icons-container button img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .card-right {
+        padding: 30px;
+        height: 100%;
+        min-height: 180px;
+    }
+
+    .bubble {
+        top: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -30px;
+    }
+
+    .bubble::after {
+        display: none;
+    }
+}
